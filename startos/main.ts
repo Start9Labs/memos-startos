@@ -13,7 +13,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'memos' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: null,
       mountpoint: dataDir,
       readonly: false,
@@ -36,8 +36,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
     ready: {
       display: i18n('Web Interface'),
       gracePeriod: 30_000,
-      fn: () =>
+      fn: (signal) =>
         sdk.healthCheck.checkWebUrl(effects, `http://127.0.0.1:${uiPort}/`, {
+          signal,
           successMessage: i18n('The web interface is ready'),
           errorMessage: i18n('The web interface is not ready'),
         }),
